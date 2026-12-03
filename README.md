@@ -7,12 +7,18 @@
 Entry for the [make.fun](https://make.fun/bounty/news-image-20261203) bounty
 **“Sum up 3 December's world news in one image”** ($100, 50 paid places).
 
-`main.py` draws a newspaper front page — masthead, four illustrated
+`compose.py` draws a newspaper front page — masthead, four illustrated
 story panels and a ticker — and writes it to `entry.png` (1024×1024,
 under 1 MiB). Pure PIL drawing: every illustration is shapes drawn in
 code and every word is PIL text, so nothing can garble. Deterministic:
 no clock, no randomness, no network. Run it twice and the bytes are
 identical.
+
+`main.py` is the grade-time entry point: it only carries the shipped
+`entry.png` to `$MAKEFUN_OUTPUT_DIR` (or `/output`), after checking
+it is a whole 1024×1024 PNG under 1 MiB. It uses the standard library
+only, so it runs where Pillow is not installed — the grader's pinned
+Python image ships no Pillow, and a drawing program exits 1 there.
 
 ## The day's news in the image
 
@@ -35,7 +41,8 @@ identical.
 ## Run it
 
 ```sh
-python3 main.py            # writes entry.png to $MAKEFUN_OUTPUT_DIR or /output
+python3 compose.py   # redraws entry.png (needs Pillow, build time only)
+python3 main.py      # copies entry.png to $MAKEFUN_OUTPUT_DIR or /output
 ```
 
 Verified: two runs produce byte-identical output
